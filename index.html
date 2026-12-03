@@ -3,9 +3,9 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Komal &amp; Krishna · Wedding Invitation</title>
-<meta name="description" content="You are invited to the wedding of Komal & Krishna on 12 February 2027 at Amantran Lawn, Tumsar.">
-<meta property="og:title" content="Komal & Krishna · Wedding Invitation"><meta property="og:description" content="With immense happiness, we invite you to celebrate the wedding of Komal & Krishna on 12 February 2027."><meta property="og:type" content="website">
+<title>Krishna &amp; Komal · Wedding Invitation</title>
+<meta name="description" content="You are invited to the wedding of Krishna & Komal on 12 February 2027 at Amantran Lawn, Tumsar.">
+<meta property="og:title" content="Krishna & Komal · Wedding Invitation"><meta property="og:description" content="With immense happiness, we invite you to celebrate the wedding of Krishna & Komal on 12 February 2027."><meta property="og:type" content="website">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Allura&family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,300;1,400&family=Great+Vibes&family=Noto+Serif+Devanagari:wght@400;600&family=Playfair+Display:wght@400;600&family=Poppins:wght@300;400;500&display=swap" rel="stylesheet">
 <style>
@@ -177,7 +177,7 @@ input[type=number]{width:100%;padding:13px;margin-top:6px;background:var(--card)
   <div class="cin">
     <p class="fam">WITH THE BLESSINGS OF OUR FAMILIES</p>
     <small>Together with our families,<br>we joyfully invite you to celebrate the wedding of</small>
-    <h1>Komal<i>&amp;</i>Krishna</h1>
+    <h1>Krishna<i>&amp;</i>Komal</h1>
     <p class="date" style="font-size:1.3rem">12 FEBRUARY 2027</p>
     <p class="msg">“Two hearts, one beautiful journey, and a lifetime of togetherness. We would be delighted to have you with us as we celebrate the beginning of our forever.”</p>
     <button class="btn" id="openBtn">OPEN INVITATION</button>
@@ -185,7 +185,7 @@ input[type=number]{width:100%;padding:13px;margin-top:6px;background:var(--card)
 </div>
 
 <header>
-  <a class="logo" href="#top" aria-label="Komal and Krishna">K &amp; K</a>
+  <a class="logo" href="#top" aria-label="Krishna and Komal">K &amp; K</a>
   <nav id="nav">
     <div class="links" id="links">
       <a href="#about">Welcome</a><a href="#date">Countdown</a><a href="#events">Events</a><a href="#venue">Venue</a><a href="#gallery">Gallery</a><a href="#rsvp">RSVP</a><a href="#top" id="cmp">Designs</a>
@@ -200,7 +200,7 @@ input[type=number]{width:100%;padding:13px;margin-top:6px;background:var(--card)
   <div class="w">
     <div class="orn" data-m="1" aria-hidden="true"></div>
     <h2>A Celebration of Love &amp; Togetherness</h2>
-    <p class="lead">With immense joy and the blessings of our elders, we invite you to join us in celebrating the union of Komal and Krishna.</p>
+    <p class="lead">With immense joy and the blessings of our elders, we invite you to join us in celebrating the union of Krishna and Komal.</p>
     <p class="lead" style="margin-top:14px">Your presence, blessings and good wishes will make this special occasion even more memorable.</p>
   </div>
 </section>
@@ -275,7 +275,7 @@ input[type=number]{width:100%;padding:13px;margin-top:6px;background:var(--card)
     <p class="lead">With love, laughter and the blessings of our families, we begin a beautiful new chapter.</p>
     <p class="lead" style="margin-top:12px">We cannot wait to celebrate this special day with you!</p>
     <p class="mut" style="margin-top:26px">With Love,</p>
-    <div class="big">Komal<i>&amp;</i>Krishna</div>
+    <div class="big">Krishna<i>&amp;</i>Komal</div>
     <p class="date">12 FEBRUARY 2027</p>
   </div>
 </section>
@@ -295,7 +295,7 @@ const CONFIG={
   showSelector:false,         // true shows the four-design selector again
   rsvpEndpoint:"",            // paste a Google Apps Script / Formspree / API URL; receives JSON POST {name, attending, note}
   musicUrl:"",                // paste an audio file URL (mp3) to enable the music button
-  siteUrl:location.href.split('#')[0] // replace with your live link for WhatsApp sharing
+  siteUrl:"https://07krishnaverma.github.io/krishna-komal/" // link shared by the WhatsApp button
 };
 /* Edit events here. Leave a field "" until confirmed; empty cards show "Details to be announced". */
 const EVENTS=[
@@ -306,7 +306,7 @@ const EVENTS=[
  {name:"Reception",icon:"r",date:"",time:"",venue:"",dress:""}
 ];
 const ICONS={h:'<path d="M8 26h32c0 10-7 16-16 16S8 36 8 26Z"/><path d="M24 8v8M13 12l4 6M35 12l-4 6"/>',m:'<path d="M24 5C11 14 10 31 22 43c13-4 19-21 2-38Z"/><path d="M24 17c-5 7-5 13 0 18"/>',s:'<path d="M18 36V12l20-4v24"/><circle cx="14" cy="36" r="4"/><circle cx="34" cy="32" r="4"/>',w:'<path d="M16 18h16l4 8c0 10-6 16-12 16S12 36 12 26Z"/><path d="M20 18v-4h8v4M24 14V5M18 9l6-5 6 5"/>',r:'<path d="M24 40C14 34 12 22 24 8c12 14 10 26 0 32Z"/><path d="M24 40C10 38 4 28 6 20c10 2 16 8 18 20ZM24 40c14-2 20-12 18-20-10 2-16 8-18 20Z"/>'};
-const PHOTOS=[ /* add up to 6: {src:"photo1.jpg", alt:"Komal and Krishna"} */ ];
+const PHOTOS=[ /* add up to 6: {src:"photo1.jpg", alt:"Krishna and Komal"} */ ];
 /* ===== WEDDING DETAILS (fixed) ===== */
 const WEDDING=new Date("2027-02-12T00:00:00+05:30");
 const ADDRESS="Amantran Lawn, Bhandara Road, Opposite Gunj Hotel, Tumsar, Mangli, Maharashtra 441912";
@@ -364,13 +364,13 @@ $('#form').onsubmit=async e=>{e.preventDefault();const d=Object.fromEntries(new 
  e.target.style.display='none';$('#ok').style.display='block'}catch(x){toast('Could not send. Please check your connection and try again.')}};
 
 /* WhatsApp */
-$('#wa').href="https://wa.me/?text="+encodeURIComponent("With immense happiness, we invite you to celebrate the wedding of Komal & Krishna on 12 February 2027.\n\nYour presence and blessings will make our special day even more memorable.\n\nWe look forward to celebrating with you!\n\n"+CONFIG.siteUrl);
+$('#wa').href="https://wa.me/?text="+encodeURIComponent("With immense happiness, we invite you to celebrate the wedding of Krishna & Komal on 12 February 2027.\n\nYour presence and blessings will make our special day even more memorable.\n\nWe look forward to celebrating with you!\n\n"+CONFIG.siteUrl);
 
 /* Ganesha, events, previews, reveal, lightbox */
 function gn(){return '<svg viewBox="0 0 200 200" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" aria-hidden="true"><circle cx="100" cy="100" r="92"/><circle cx="100" cy="100" r="86" stroke-dasharray="1 5"/><g fill="currentColor" fill-opacity=".14"><ellipse cx="52" cy="104" rx="28" ry="38"/><ellipse cx="148" cy="104" rx="28" ry="38"/><ellipse cx="100" cy="102" rx="38" ry="42"/><path d="M68 66 76 34 89 52 100 26 111 52 124 34 132 66Z"/></g><path d="M100 84C100 122 94 140 106 160C116 174 136 162 128 150" stroke-width="9" stroke-opacity=".5"/><path d="M84 92q5-4 10 0M106 92q5-4 10 0M86 118 78 144M100 68v10M52 196Q100 150 148 196"/><circle cx="100" cy="44" r="3"/></svg>'}
 document.querySelectorAll('[data-gn]').forEach(e=>e.innerHTML=gn());
 $('#ev').innerHTML=EVENTS.map(e=>{const f=[e.date,e.time,e.venue].filter(Boolean);return `<article class="ec"><svg viewBox="0 0 48 48" aria-hidden="true">${ICONS[e.icon]}</svg><h3>${e.name}</h3>${f.length?f.map(x=>`<p>${x}</p>`).join(''):'<p class="tba">Details to be announced</p>'}${e.dress?`<p>Dress code: ${e.dress}</p>`:''}</article>`}).join('');
-$('#mg').innerHTML=[['gold','Royal Gold'],['maroon','Royal Maroon'],['blush','Blush Floral'],['minimal','Modern Minimal']].map(([t,n])=>`<div class="pc"><div class="pv" data-theme="${t}"><div class="cin"><div class="gn">${gn()}</div><h1>Komal<i>&amp;</i>Krishna</h1><p class="date" style="font-size:1.3rem">12 FEBRUARY 2027</p></div></div><h3>${n}</h3><button class="btn" data-p="${t}">Preview This Design</button><button class="btn o" data-f="${t}">Use as final</button></div>`).join('');
+$('#mg').innerHTML=[['gold','Royal Gold'],['maroon','Royal Maroon'],['blush','Blush Floral'],['minimal','Modern Minimal']].map(([t,n])=>`<div class="pc"><div class="pv" data-theme="${t}"><div class="cin"><div class="gn">${gn()}</div><h1>Krishna<i>&amp;</i>Komal</h1><p class="date" style="font-size:1.3rem">12 FEBRUARY 2027</p></div></div><h3>${n}</h3><button class="btn" data-p="${t}">Preview This Design</button><button class="btn o" data-f="${t}">Use as final</button></div>`).join('');
 function closeM(){$('#md').classList.remove('on')}
 [$('#cmp'),$('#cmp2')].forEach(b=>b.onclick=e=>{e.preventDefault();$('#md').classList.add('on')});
 $('#mc').onclick=closeM;
@@ -388,3 +388,4 @@ const pt=$('#petals');for(let i=0;i<16;i++){const p=document.createElement('i');
 </script>
 </body>
 </html>
+

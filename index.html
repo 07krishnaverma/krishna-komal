@@ -175,11 +175,9 @@ input[type=number]{width:100%;padding:13px;margin-top:6px;background:var(--card)
 <div class="cover" id="cover">
   <div class="mand" data-m="1" aria-hidden="true"></div>
   <div class="cin">
-    <p class="fam">WITH THE BLESSINGS OF OUR FAMILIES</p>
-    <small>Together with our families,<br>we joyfully invite you to celebrate the wedding of</small>
-    <h1>Krishna<i>&amp;</i>Komal</h1>
-    <p class="date" style="font-size:1.3rem">12 FEBRUARY 2027</p>
-    <p class="msg">“Two hearts, one beautiful journey, and a lifetime of togetherness. We would be delighted to have you with us as we celebrate the beginning of our forever.”</p>
+    <h1 style="font-size:clamp(2.4rem,9vw,4.4rem);line-height:1.15">A Celebration of Love &amp; Togetherness</h1>
+    <p class="msg" style="font-style:normal;font-size:1.1rem;margin-top:22px">With immense joy and the blessings of our elders, we invite you to join us in celebrating the union of Krishna and Komal.</p>
+    <p class="msg" style="font-style:normal;font-size:1.1rem">Your presence, blessings and good wishes will make this special occasion even more memorable.</p>
     <button class="btn" id="openBtn">OPEN INVITATION</button>
   </div>
 </div>
@@ -188,7 +186,7 @@ input[type=number]{width:100%;padding:13px;margin-top:6px;background:var(--card)
   <a class="logo" href="#top" aria-label="Krishna and Komal">K &amp; K</a>
   <nav id="nav">
     <div class="links" id="links">
-      <a href="#about">Welcome</a><a href="#date">Countdown</a><a href="#events">Events</a><a href="#venue">Venue</a><a href="#gallery">Gallery</a><a href="#rsvp">RSVP</a><a href="#top" id="cmp">Designs</a>
+      <a href="#date">Countdown</a><a href="#events">Events</a><a href="#venue">Venue</a><a href="#rsvp">RSVP</a><a href="#top" id="cmp">Designs</a>
     </div>
     <button class="ib" id="music" aria-pressed="false" title="Background music (off)" aria-label="Toggle background music">♪</button>
     <button class="ib" id="mb" aria-label="Menu" aria-expanded="false">☰</button>
@@ -196,17 +194,7 @@ input[type=number]{width:100%;padding:13px;margin-top:6px;background:var(--card)
 </header>
 
 <main id="top">
-<section id="about" style="padding-top:130px">
-  <div class="w">
-    <div class="orn" data-m="1" aria-hidden="true"></div>
-    <h2>A Celebration of Love &amp; Togetherness</h2>
-    <p class="lead">With immense joy and the blessings of our elders, we invite you to join us in celebrating the union of Krishna and Komal.</p>
-    <p class="lead" style="margin-top:14px">Your presence, blessings and good wishes will make this special occasion even more memorable.</p>
-  </div>
-</section>
-<div class="dv" aria-hidden="true"><span class="a" data-m="1"></span><span class="b" data-dome="1"></span><span class="c" data-m="1"></span><span class="d"></span></div>
-
-<section id="date" class="alt">
+<section id="date" class="alt" style="padding-top:130px">
   <div class="w">
     <h2>Save the date</h2>
     <p class="date">12 February 2027</p>
@@ -215,6 +203,7 @@ input[type=number]{width:100%;padding:13px;margin-top:6px;background:var(--card)
     <div class="cd" id="cd" role="timer" aria-live="off">
       <div><b id="d">--</b><span>DAYS</span></div><div><b id="h">--</b><span>HOURS</span></div><div><b id="m">--</b><span>MINUTES</span></div><div><b id="s">--</b><span>SECONDS</span></div>
     </div>
+    <div class="row" style="margin-top:26px"><a class="btn" id="gcal" target="_blank" rel="noopener">ADD TO GOOGLE CALENDAR</a><a class="btn o" id="ics" href="#">DOWNLOAD .ICS</a></div>
   </div>
 </section>
 
@@ -232,13 +221,6 @@ input[type=number]{width:100%;padding:13px;margin-top:6px;background:var(--card)
       </div>
     </div>
     <iframe class="map" title="Map of Amantran Lawn, Tumsar" loading="lazy" referrerpolicy="no-referrer-when-downgrade" id="map"></iframe>
-  </div>
-</section>
-
-<section id="gallery">
-  <div class="w">
-    <h2>Moments</h2>
-    <div class="gal" id="gal"></div>
   </div>
 </section>
 
@@ -299,11 +281,10 @@ const CONFIG={
 };
 /* Edit events here. Leave a field "" until confirmed; empty cards show "Details to be announced". */
 const EVENTS=[
- {name:"Haldi Ceremony",icon:"h",date:"",time:"",venue:"",dress:""},
- {name:"Mehendi Ceremony",icon:"m",date:"",time:"",venue:"",dress:""},
- {name:"Sangeet Celebration",icon:"s",date:"",time:"",venue:"",dress:""},
- {name:"Wedding Ceremony",icon:"w",date:"",time:"",venue:"",dress:""},
- {name:"Reception",icon:"r",date:"",time:"",venue:"",dress:""}
+ {name:"Haldi Ceremony",icon:"h",date:"11 February 2027",time:"11:00 AM",venue:"",dress:""},
+ {name:"Sangeet Celebration",icon:"s",date:"11 February 2027",time:"7:00 PM",venue:"",dress:""},
+ {name:"Wedding Ceremony",icon:"w",date:"12 February 2027",time:"Muhurat 11:56 AM",venue:"",dress:""},
+ {name:"Reception",icon:"r",date:"12 February 2027",time:"7:00 PM",venue:"",dress:""}
 ];
 const ICONS={h:'<path d="M8 26h32c0 10-7 16-16 16S8 36 8 26Z"/><path d="M24 8v8M13 12l4 6M35 12l-4 6"/>',m:'<path d="M24 5C11 14 10 31 22 43c13-4 19-21 2-38Z"/><path d="M24 17c-5 7-5 13 0 18"/>',s:'<path d="M18 36V12l20-4v24"/><circle cx="14" cy="36" r="4"/><circle cx="34" cy="32" r="4"/>',w:'<path d="M16 18h16l4 8c0 10-6 16-12 16S12 36 12 26Z"/><path d="M20 18v-4h8v4M24 14V5M18 9l6-5 6 5"/>',r:'<path d="M24 40C14 34 12 22 24 8c12 14 10 26 0 32Z"/><path d="M24 40C10 38 4 28 6 20c10 2 16 8 18 20ZM24 40c14-2 20-12 18-20-10 2-16 8-18 20Z"/>'};
 const PHOTOS=[ /* add up to 6: {src:"photo1.jpg", alt:"Krishna and Komal"} */ ];
@@ -341,12 +322,17 @@ function tick(){let t=Math.max(0,WEDDING-Date.now());if(!t){$('#cd').style.displ
  $('#d').textContent=Math.floor(t/864e5);$('#h').textContent=f(Math.floor(t/36e5)%24);$('#m').textContent=f(Math.floor(t/6e4)%60);$('#s').textContent=f(Math.floor(t/1e3)%60);$('#s').classList.remove('p');void $('#s').offsetWidth;$('#s').classList.add('p')}
 tick();setInterval(tick,1000);
 
+/* add to calendar (all-day, wedding date) */
+const CAL={title:"Wedding of Krishna & Komal",loc:ADDRESS,desc:"Wedding Ceremony - Muhurat 11:56 AM. With the blessings of our families."};
+$('#gcal').href="https://calendar.google.com/calendar/render?action=TEMPLATE&text="+encodeURIComponent(CAL.title)+"&dates=20270212/20270213&details="+encodeURIComponent(CAL.desc)+"&location="+encodeURIComponent(CAL.loc);
+$('#ics').onclick=e=>{e.preventDefault();const nl=String.fromCharCode(13,10),bs=String.fromCharCode(92);const ics=["BEGIN:VCALENDAR","VERSION:2.0","PRODID:-//Krishna Komal Wedding//EN","BEGIN:VEVENT","UID:krishna-komal-20270212@wedding","DTSTAMP:20260101T000000Z","DTSTART;VALUE=DATE:20270212","DTEND;VALUE=DATE:20270213","SUMMARY:"+CAL.title,"LOCATION:"+CAL.loc.replace(/,/g,bs+','),"DESCRIPTION:"+CAL.desc,"END:VEVENT","END:VCALENDAR"].join(nl);const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([ics],{type:'text/calendar'}));a.download='krishna-komal-wedding.ics';a.click()};
+
 /* map + directions */
 $('#map').src="https://maps.google.com/maps?q="+encodeURIComponent(ADDRESS)+"&output=embed";
 $('#dir').href="https://www.google.com/maps/dir/?api=1&destination="+encodeURIComponent(ADDRESS);
 
 /* gallery */
-$('#gal').innerHTML=Array.from({length:6},(_,i)=>{const p=PHOTOS[i];return p?`<figure data-s="${p.src}"><img src="${p.src}" alt="${p.alt||'Wedding photograph'}" loading="lazy"></figure>`:`<figure>${mandala()}<figcaption>YOUR PHOTO</figcaption></figure>`}).join('');
+
 
 /* toast */
 function toast(m,ms){const t=$('#toast');t.textContent=m;t.style.display='block';setTimeout(()=>t.style.display='none',ms||2600)}
@@ -377,7 +363,7 @@ $('#mc').onclick=closeM;
 $('#mg').onclick=e=>{const b=e.target.closest('button');if(!b)return;if(b.dataset.p){setTheme(b.dataset.p);closeM()}if(b.dataset.f){setTheme(b.dataset.f);closeM();toast('Saved as your preferred design on this device. To launch it for guests, set finalTheme and showSelector:false in CONFIG.',5000)}};
 $('#enter').onclick=()=>{$('#gs').classList.add('off');$('#openBtn').focus()};
 if(!CONFIG.showSelector){document.querySelector('.sel').style.display='none';$('#cmp').style.display='none';$('#cmp2').style.display='none'}
-$('#gal').onclick=e=>{const f=e.target.closest('[data-s]');if(f){$('#lbi').src=f.dataset.s;$('#lb').classList.add('on')}};
+
 $('#lb').onclick=()=>$('#lb').classList.remove('on');
 addEventListener('keydown',e=>{if(e.key==='Escape'){$('#lb').classList.remove('on');closeM()}});
 document.documentElement.classList.add('js');
@@ -388,4 +374,3 @@ const pt=$('#petals');for(let i=0;i<16;i++){const p=document.createElement('i');
 </script>
 </body>
 </html>
-

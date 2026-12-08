@@ -195,7 +195,7 @@ input[type=number]{width:100%;padding:13px;margin-top:6px;background:var(--card)
     <div class="links" id="links">
       <a href="#date">Countdown</a><a href="#events">Events</a><a href="#venue">Venue</a><a href="#top" id="cmp">Designs</a>
     </div>
-    <button class="ib" id="music" aria-pressed="false" title="Background music (off)" aria-label="Toggle background music">♪</button>
+    <button class="ib" id="music" aria-pressed="true" title="Music on" aria-label="Toggle background music">♪</button>
     <button class="ib" id="mb" aria-label="Menu" aria-expanded="false">☰</button>
   </nav>
 </header>
@@ -259,7 +259,8 @@ const CONFIG={
   finalTheme:"blush",         // gold | maroon | blush | minimal
   showSelector:false,         // true shows the four-design selector again
   rsvpEndpoint:"",            // paste a Google Apps Script / Formspree / API URL; receives JSON POST {name, attending, note}
-  musicUrl:"music.mp3",       // music file uploaded next to index.html (off until the guest taps ♪)
+  ganeshaMusic:"ganesha.mp3", // plays on the first (Ganesha) screen
+  weddingMusic:"wedding.mp3", // plays after "Enter Wedding Invitation"
   siteUrl:"https://07krishnaverma.github.io/krishna-komal/" // link shared by the WhatsApp button
 };
 /* Edit events here. Leave a field "" until confirmed; empty cards show "Details to be announced". */
@@ -319,11 +320,15 @@ $('#dir').href="https://www.google.com/maps/dir/?api=1&destination="+encodeURICo
 /* toast */
 function toast(m,ms){const t=$('#toast');t.textContent=m;t.style.display='block';setTimeout(()=>t.style.display='none',ms||2600)}
 
-/* music (off by default) */
-let audio=null;function fade(to,end){clearInterval(fade.t);fade.t=setInterval(()=>{audio.volume=Math.max(0,Math.min(1,audio.volume+(to>audio.volume?.05:-.05)));if(Math.abs(audio.volume-to)<.05){audio.volume=to;clearInterval(fade.t);end&&end()}},80)}
-$('#music').onclick=e=>{if(!CONFIG.musicUrl)return toast('Add a music file URL in CONFIG to enable music');
- if(!audio){audio=new Audio(CONFIG.musicUrl);audio.loop=true}
- const on=e.currentTarget.getAttribute('aria-pressed')!=='true';if(on){audio.volume=0;audio.play().then(()=>fade(.6)).catch(()=>toast('Tap again to play'))}else fade(0,()=>audio.pause());e.currentTarget.title=on?'Music on':'Music off';e.currentTarget.textContent=on?'♫':'♪';e.currentTarget.setAttribute('aria-pressed',on);e.currentTarget.style.background=on?'var(--acc)':'none';e.currentTarget.style.color=on?'var(--on)':'var(--acc)'};
+/* music: Ganesha track on first screen, wedding track after Enter */
+const tracks={g:new Audio(CONFIG.ganeshaMusic),w:new Audio(CONFIG.weddingMusic)};tracks.g.loop=tracks.w.loop=true;
+let stage='g',soundOn=true;
+function fadeA(a,to,end){clearInterval(a._t);a._t=setInterval(()=>{a.volume=Math.max(0,Math.min(1,a.volume+(to>a.volume?.05:-.05)));if(Math.abs(a.volume-to)<.05){a.volume=to;clearInterval(a._t);end&&end()}},80)}
+function go(){if(!soundOn)return;const a=tracks[stage];if(!a.paused)return;a.volume=0;const p=a.play();if(p)p.then(()=>fadeA(a,.6)).catch(()=>{})}
+go();['pointerdown','touchstart','keydown'].forEach(ev=>addEventListener(ev,go,{passive:true}));
+function btn(){const b=$('#music');b.setAttribute('aria-pressed',soundOn);b.title=soundOn?'Music on':'Music off';b.textContent=soundOn?'\u266b':'\u266a';b.style.background=soundOn?'var(--acc)':'none';b.style.color=soundOn?'var(--on)':'var(--acc)'}
+btn();
+$('#music').onclick=()=>{soundOn=!soundOn;btn();if(soundOn)go();else{const a=tracks[stage];fadeA(a,0,()=>a.pause())}};
 
 /* RSVP */
 if($('#form'))$('#form').onsubmit=async e=>{e.preventDefault();const d=Object.fromEntries(new FormData(e.target));d.submittedAt=new Date().toISOString();
@@ -345,7 +350,7 @@ function closeM(){$('#md').classList.remove('on')}
 [$('#cmp'),$('#cmp2')].forEach(b=>b.onclick=e=>{e.preventDefault();$('#md').classList.add('on')});
 $('#mc').onclick=closeM;
 $('#mg').onclick=e=>{const b=e.target.closest('button');if(!b)return;if(b.dataset.p){setTheme(b.dataset.p);closeM()}if(b.dataset.f){setTheme(b.dataset.f);closeM();toast('Saved as your preferred design on this device. To launch it for guests, set finalTheme and showSelector:false in CONFIG.',5000)}};
-$('#enter').onclick=()=>{$('#gs').classList.add('off');document.body.style.overflow='';scrollTo(0,0)};
+$('#enter').onclick=()=>{$('#gs').classList.add('off');document.body.style.overflow='';scrollTo(0,0);stage='w';const g=tracks.g;fadeA(g,0,()=>g.pause());go()};
 if(!CONFIG.showSelector){document.querySelector('.sel').style.display='none';$('#cmp').style.display='none';$('#cmp2').style.display='none'}
 
 $('#lb').onclick=()=>$('#lb').classList.remove('on');

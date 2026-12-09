@@ -181,6 +181,34 @@ input[type=number]{width:100%;padding:13px;margin-top:6px;background:var(--card)
 .parents p{font:600 clamp(1.15rem,5vw,1.5rem)/1.6 'Cinzel','Playfair Display',Georgia,serif;color:var(--acc);margin-top:8px}
 .parents span{display:inline-block;white-space:nowrap}
 [data-theme=blush] .parents{text-shadow:0 0 10px #fff6f0,0 0 5px #fff6f0}
+ 
+ /* ===== Darker, more readable text (background image unchanged) ===== */
+[data-theme=blush]{
+  --ink:#1a060d;   /* main text: near-black wine */
+  --acc:#5e0f29;   /* headings & accents: deep burgundy */
+  --mut:#2e101a;   /* secondary text: dark, no longer faded */
+}
+
+body{font-weight:500}
+h2,.lead,.mut,.date,.big,.cd span,.parents small,.parents p,
+#date .date,#closing .date,.ec h3,.ec p,.card h3,.card p{
+  color:var(--ink);
+}
+h2,.big,.card h3,.ec h3,.parents p{color:var(--acc)}
+.mut,.cd span,.parents small{color:var(--mut);font-weight:600}
+.cd b{color:var(--acc)}
+
+/* solid backing behind boxed text */
+.cd div{background:#fffaf6}
+.parents{background:#fffaf6e6}
+.card{background:#fffaf6}
+
+/* strong light halo so words separate from the background image */
+[data-theme=blush] h2,[data-theme=blush] .lead,[data-theme=blush] .mut,
+[data-theme=blush] .date,[data-theme=blush] .big,[data-theme=blush] .cd span{
+  text-shadow:0 0 14px #fff,0 0 8px #fff,0 0 4px #fff,0 1px 0 #fff;
+}
+.cin small,.cin .msg,.cin .fam,.bl{color:var(--mut)}
 
 </style>
 </head>
